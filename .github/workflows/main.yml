@@ -1,0 +1,23 @@
+name: Windows - Libmanager
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Run Downloads.bat
+        run: scripts\Downloads.bat
+        shell: cmd
+
+      - name: Connect to LibManager
+        run: show.bat
+        shell: cmd
+
+      - name: Time Counter
+        run: loop.bat
+        shell: cmd
